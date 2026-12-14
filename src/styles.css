@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --sidebar: #f7f7f5;
+  --border: #e7e7e4;
+  --text: #1f1f1d;
+  --muted: #6f6f6a;
+  --hover: #ececea;
+  --selected: #e7e7e4;
+  --accent: #1f1f1d;
+  --danger: #9b2c2c;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #2f6f4e;
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  flex: none;
+  min-height: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar-header,
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+}
+
+.workspace-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 8px 12px;
+}
+
+.sidebar-empty,
+.muted {
+  color: var(--muted);
+}
+
+.sidebar-empty {
+  margin: 8px;
+  font-size: 0.875rem;
+}
+
+.page-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  border-radius: 6px;
+}
+
+.page-row.selected,
+.page-row:hover {
+  background: var(--hover);
+}
+
+.page-row.selected {
+  background: var(--selected);
+}
+
+.page-name {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+}
+
+.page-actions {
+  display: flex;
+  flex: none;
+  opacity: 0;
+}
+
+.page-row:hover .page-actions,
+.page-row:focus-within .page-actions,
+.page-row.selected .page-actions {
+  opacity: 1;
+}
+
+.icon-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.icon-button {
+  width: 24px;
+  height: 24px;
+}
+
+.text-button {
+  flex: none;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.icon-button:hover,
+.text-button:hover {
+  background: #dededb;
+  color: var(--text);
+}
+
+.name-input {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  margin: 2px 0;
+}
+
+.name-input input {
+  width: 100%;
+  padding: 4px 8px;
+  background: white;
+  border: 1px solid #d6d6d2;
+  border-radius: 6px;
+}
+
+.page {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  background: white;
+}
+
+.page-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 72px 120px;
+}
+
+.page-title {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 4px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+}
+
+.page-title:focus {
+  outline: none;
+  border-bottom-color: var(--border);
+}
+
+.save-state {
+  min-height: 1.25rem;
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.save-state.error,
+.banner {
+  color: var(--danger);
+}
+
+.banner {
+  margin: 12px 16px;
+  padding: 8px 12px;
+  background: #fdecec;
+  border-radius: 8px;
+}
+
+.page-loading,
+.empty-page {
+  max-width: 420px;
+  margin: 18vh auto 0;
+  padding: 0 24px;
+}
+
+.empty-page p {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.editor .bn-editor {
+  width: calc(100% + 54px);
+  margin-left: -54px;
+  padding-inline: 54px 0;
+}
+
+.welcome {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  background: var(--sidebar);
+}
+
+.welcome-card {
+  width: min(440px, calc(100% - 48px));
+}
+
+.welcome-card h1 {
+  margin: 0 0 12px;
+  font-size: 3rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.welcome-card p {
+  color: var(--muted);
+}
+
+.welcome-card .banner {
+  margin: 0 0 16px;
+}
+
+.primary {
+  padding: 10px 16px;
+  color: white;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+}
+
+.primary:hover {
+  background: #000;
+}
