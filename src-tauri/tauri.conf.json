@@ -13,6 +13,8 @@
     "windows": [
       {
         "title": "Folio",
+        "decorations": false,
+        "shadow": true,
         "width": 1100,
         "height": 760,
         "minWidth": 800,

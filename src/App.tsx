@@ -12,6 +12,7 @@ import {
 import { NameInput } from "./components/NameInput";
 import { PageView } from "./components/PageView";
 import { Sidebar } from "./components/Sidebar";
+import { TitleBar } from "./components/TitleBar";
 import { Welcome } from "./components/Welcome";
 import { choosePage, containsPage, parentPath, workspaceName } from "./tree";
 import type { PageNode } from "./types";
@@ -153,16 +154,15 @@ export default function App() {
     });
   }
 
+  let body;
   if (!ready) {
-    return (
+    body = (
       <div className="welcome">
         <p className="muted">Opening…</p>
       </div>
     );
-  }
-
-  if (!workspace) {
-    return (
+  } else if (!workspace) {
+    body = (
       <Welcome
         error={error}
         onChoose={() => {
@@ -170,9 +170,8 @@ export default function App() {
         }}
       />
     );
-  }
-
-  return (
+  } else {
+    body = (
     <div className="app">
       <Sidebar
         workspaceName={workspaceName(workspace)}
@@ -215,6 +214,14 @@ export default function App() {
           </div>
         )}
       </main>
+    </div>
+    );
+  }
+
+  return (
+    <div className="shell">
+      <TitleBar split={Boolean(workspace)} />
+      <div className="shell-body">{body}</div>
     </div>
   );
 }

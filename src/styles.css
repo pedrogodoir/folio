@@ -6,12 +6,37 @@
   --text: #1f1f1d;
   --muted: #6f6f6a;
   --hover: #ececea;
-  --selected: #e7e7e4;
+  --selected: #e3e3e0;
   --accent: #1f1f1d;
+  --accent-text: #ffffff;
+  --accent-hover: #000000;
   --danger: #9b2c2c;
+  --danger-bg: #fdecec;
+  --input: #ffffff;
+  --input-border: #d6d6d2;
   font-family: Inter, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #1f1f1f;
+    --sidebar: #191919;
+    --border: #2f2f2f;
+    --text: #e8e8e6;
+    --muted: #9b9b97;
+    --hover: #2a2a2a;
+    --selected: #333331;
+    --accent: #e8e8e6;
+    --accent-text: #191919;
+    --accent-hover: #ffffff;
+    --danger: #f0a3a3;
+    --danger-bg: #3a2424;
+    --input: #2a2a2a;
+    --input-border: #3d3d3b;
+  }
 }
 
 * {
@@ -46,9 +71,89 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--sidebar);
+}
+
+.shell-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.titlebar {
+  display: flex;
+  flex: none;
+  height: 40px;
+  align-items: stretch;
+  background: var(--sidebar);
+  user-select: none;
+}
+
+.titlebar-brand,
+.titlebar-drag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.titlebar-brand {
+  padding: 0 14px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.titlebar-brand * {
+  pointer-events: none;
+}
+
+.titlebar-split .titlebar-brand {
+  width: 260px;
+  border-right: 1px solid var(--border);
+}
+
+.titlebar-drag {
+  flex: 1;
+}
+
+.titlebar-split .titlebar-drag,
+.titlebar-split .titlebar-controls {
+  background: var(--bg);
+}
+
+.titlebar-controls {
+  display: flex;
+  flex: none;
+}
+
+.titlebar-controls button {
+  width: 52px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.titlebar-controls button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.titlebar-controls .close:hover {
+  background: #c44545;
+  color: #fff;
+}
+
 .app {
   display: flex;
-  height: 100%;
+  flex: 1;
+  height: auto;
   min-height: 0;
 }
 
@@ -166,7 +271,7 @@ input:focus-visible {
 
 .icon-button:hover,
 .text-button:hover {
-  background: #dededb;
+  background: var(--selected);
   color: var(--text);
 }
 
@@ -182,8 +287,8 @@ input:focus-visible {
 .name-input input {
   width: 100%;
   padding: 4px 8px;
-  background: white;
-  border: 1px solid #d6d6d2;
+  background: var(--input);
+  border: 1px solid var(--input-border);
   border-radius: 6px;
 }
 
@@ -191,7 +296,7 @@ input:focus-visible {
   flex: 1;
   min-width: 0;
   overflow: auto;
-  background: white;
+  background: var(--bg);
 }
 
 .page-inner {
@@ -233,7 +338,7 @@ input:focus-visible {
 .banner {
   margin: 12px 16px;
   padding: 8px 12px;
-  background: #fdecec;
+  background: var(--danger-bg);
   border-radius: 8px;
 }
 
@@ -257,7 +362,8 @@ input:focus-visible {
 
 .welcome {
   display: grid;
-  height: 100%;
+  flex: 1;
+  height: auto;
   place-items: center;
   background: var(--sidebar);
 }
@@ -266,10 +372,15 @@ input:focus-visible {
   width: min(440px, calc(100% - 48px));
 }
 
+.wordmark {
+  font-family: "DM Serif Display", "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
 .welcome-card h1 {
   margin: 0 0 12px;
-  font-size: 3rem;
-  letter-spacing: -0.04em;
+  font-size: 3.4rem;
   line-height: 1;
 }
 
@@ -283,12 +394,12 @@ input:focus-visible {
 
 .primary {
   padding: 10px 16px;
-  color: white;
+  color: var(--accent-text);
   background: var(--accent);
   border: 0;
   border-radius: 8px;
 }
 
 .primary:hover {
-  background: #000;
+  background: var(--accent-hover);
 }

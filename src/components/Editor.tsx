@@ -1,7 +1,7 @@
 import { en } from "@blocknote/core/locales";
 import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/mantine/style.css";
-import { useCreateBlockNote, useEditorChange } from "@blocknote/react";
+import { useCreateBlockNote, useEditorChange, usePrefersColorScheme } from "@blocknote/react";
 import { useCallback, useEffect, useRef } from "react";
 import { messageOf } from "../api";
 import type { SaveState } from "../types";
@@ -21,6 +21,7 @@ export function Editor({
   onSaveState,
   onFlushReady,
 }: EditorProps) {
+  const colorScheme = usePrefersColorScheme();
   const editor = useCreateBlockNote({ dictionary: en });
   const hydrating = useRef(true);
   const savedMarkdown = useRef(markdown);
@@ -86,7 +87,7 @@ export function Editor({
 
   return (
     <div className="editor">
-      <BlockNoteView editor={editor} theme="light" />
+      <BlockNoteView editor={editor} theme={colorScheme === "dark" ? "dark" : "light"} />
     </div>
   );
 }
